@@ -1,0 +1,297 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Control Panel - RailWayX{% endblock %}
+
+{% block content %}
+<!-- Include Chart.js for beautiful analytics visualization -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  
+  <!-- Page Header -->
+  <div class="border-b border-gray-200 dark:border-slate-800 pb-6 mb-8">
+    <h1 class="text-3xl font-black font-display text-gray-900 dark:text-white">Admin Control Panel</h1>
+    <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Supervise user registrations, monitor search queries, configure API gateway switches, and publish bulletins.</p>
+  </div>
+
+  <!-- Metric Counters Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="glass-premium p-6 rounded-3xl flex items-center justify-between shadow">
+      <div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">Total Registrations</p>
+        <h3 class="text-3xl font-black text-gray-800 dark:text-white mt-1">{{ total_users }} Users</h3>
+      </div>
+      <span class="text-3xl bg-primary/10 p-3 rounded-2xl">👥</span>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl flex items-center justify-between shadow">
+      <div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">Active Queries Logged</p>
+        <h3 class="text-3xl font-black text-gray-800 dark:text-white mt-1">{{ total_searches }} Searches</h3>
+      </div>
+      <span class="text-3xl bg-green-500/10 p-3 rounded-2xl">🔎</span>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl flex items-center justify-between shadow">
+      <div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider">API Gateway Status</p>
+        <h3 class="text-3xl font-black text-gray-800 dark:text-white mt-1 flex items-center gap-2">
+          {{ api_mode }}
+          <span class="w-3 h-3 rounded-full {{ 'bg-green-500 animate-pulse' if api_mode == 'MOCK' else 'bg-sky-500 animate-pulse' }}"></span>
+        </h3>
+      </div>
+      <span class="text-3xl bg-sky-500/10 p-3 rounded-2xl">🔌</span>
+    </div>
+  </div>
+
+  <!-- Analytics Charts Section -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+    <div class="glass-premium p-6 rounded-3xl shadow">
+      <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+        📊 Search Category Distribution
+      </h2>
+      <div class="h-64 flex items-center justify-center">
+        <canvas id="categoryChart"></canvas>
+      </div>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl shadow">
+      <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+        📈 Live Traffic Monitoring (RPM)
+      </h2>
+      <div class="h-64 flex items-center justify-center">
+        <canvas id="trafficChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lower Management Row -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Left column: Config & Notice Posting -->
+    <div class="space-y-6">
+      
+      <!-- API Configurations -->
+      <div class="glass-premium p-6 rounded-3xl shadow">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          ⚙️ API Gateway Switcher
+        </h2>
+        <form action="{{ url_for('admin.update_api_config') }}" method="POST" class="space-y-4 text-xs font-semibold">
+          <div>
+            <label class="block text-gray-500 mb-1.5">Operations Mode</label>
+            <select name="api_mode" class="w-full px-3 py-2.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl">
+              <option value="MOCK" {{ 'selected' if api_mode == 'MOCK' }}>MOCK Mode (High-Fidelity Demo)</option>
+              <option value="LIVE" {{ 'selected' if api_mode == 'LIVE' }}>LIVE Mode (RapidAPI Backend)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-gray-500 mb-1.5">RapidAPI Key</label>
+            <input type="password" name="api_key" value="{{ api_key }}" placeholder="Enter RapidAPI key value" class="w-full px-3 py-2.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl">
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition">
+            Save API Settings
+          </button>
+        </form>
+      </div>
+
+      <!-- Publish Announcement -->
+      <div class="glass-premium p-6 rounded-3xl shadow">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          📢 Publish Bulletin Notice
+        </h2>
+        <form action="{{ url_for('admin.add_notice') }}" method="POST" class="space-y-4 text-xs font-semibold">
+          <div>
+            <label class="block text-gray-500 mb-1.5">Notice Title</label>
+            <input type="text" name="title" required placeholder="e.g. Schedule Alterations" class="w-full px-3 py-2.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl">
+          </div>
+          <div>
+            <label class="block text-gray-500 mb-1.5">Notice content</label>
+            <textarea name="content" required rows="3" placeholder="Enter notice description..." class="w-full px-3 py-2.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-xl"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-xl transition">
+            Publish Announcement
+          </button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Right column: User Directory & Notice table -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      <!-- User Directory -->
+      <div class="glass-premium p-6 rounded-3xl shadow overflow-hidden">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          👤 Registered User Directory
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="text-gray-400 font-bold border-b border-gray-100 dark:border-slate-800/40 pb-2">
+                <th class="py-2.5">Username</th>
+                <th class="py-2.5">Email</th>
+                <th class="py-2.5">Admin Rights</th>
+                <th class="py-2.5">Verification</th>
+                <th class="py-2.5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 dark:divide-slate-800/40">
+              {% for u in users %}
+                <tr>
+                  <td class="py-3 font-bold text-gray-800 dark:text-white">{{ u.username }}</td>
+                  <td class="py-3 text-gray-500 dark:text-gray-400">{{ u.email }}</td>
+                  <td class="py-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ 'bg-purple-100 text-purple-800 dark:bg-purple-950/40 dark:text-purple-400' if u.is_admin else 'bg-gray-100 text-gray-600 dark:bg-slate-800 dark:text-slate-400' }}">
+                      {{ 'ADMIN' if u.is_admin else 'USER' }}
+                    </span>
+                  </td>
+                  <td class="py-3">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-400' if u.is_verified else 'bg-yellow-100 text-yellow-800 dark:bg-yellow-950/40 dark:text-yellow-400' }}">
+                      {{ 'VERIFIED' if u.is_verified else 'PENDING' }}
+                    </span>
+                  </td>
+                  <td class="py-3 text-right">
+                    <div class="inline-flex gap-2">
+                      <form action="{{ url_for('admin.toggle_admin', user_id=u.id) }}" method="POST">
+                        <button type="submit" class="px-2.5 py-1.5 bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 font-bold rounded-lg text-[10px]" title="Toggle Admin privileges">
+                          Toggle Admin
+                        </button>
+                      </form>
+                      <form action="{{ url_for('admin.delete_user', user_id=u.id) }}" method="POST" onsubmit="return confirm('Permanently delete user account {{ u.username }}?')">
+                        <button type="submit" class="px-2.5 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 font-bold rounded-lg text-[10px]" title="Delete Account">
+                          Delete
+                        </button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Notices Management Table -->
+      <div class="glass-premium p-6 rounded-3xl shadow">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          📜 Published Bulletin Archive
+        </h2>
+        {% if notices %}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="text-gray-400 font-bold border-b border-gray-100 dark:border-slate-800/40 pb-2">
+                  <th class="py-2.5">Notice Detail</th>
+                  <th class="py-2.5">Status</th>
+                  <th class="py-2.5 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-slate-800/40">
+                {% for n in notices %}
+                  <tr>
+                    <td class="py-3 max-w-xs">
+                      <h4 class="font-bold text-gray-800 dark:text-white">{{ n.title }}</h4>
+                      <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5 truncate">{{ n.content }}</p>
+                    </td>
+                    <td class="py-3">
+                      <span class="px-2 py-0.5 rounded text-[10px] font-bold {{ 'bg-green-100 text-green-800 dark:bg-green-950/40 dark:text-green-400' if n.is_active else 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400' }}">
+                        {{ 'ACTIVE' if n.is_active else 'DISABLED' }}
+                      </span>
+                    </td>
+                    <td class="py-3 text-right">
+                      <div class="inline-flex gap-2">
+                        <form action="{{ url_for('admin.toggle_notice', notice_id=n.id) }}" method="POST">
+                          <button type="submit" class="px-2.5 py-1.5 bg-slate-100 hover:bg-gray-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-300 font-bold rounded-lg text-[10px]">
+                            Toggle Status
+                          </button>
+                        </form>
+                        <form action="{{ url_for('admin.delete_notice', notice_id=n.id) }}" method="POST">
+                          <button type="submit" class="px-2.5 py-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 font-bold rounded-lg text-[10px]">
+                            Delete
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-6">No notices archived.</p>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Analytics Chart.js configurations
+const stats = {{ stats|tojson }};
+const traffic = {{ mock_traffic|tojson }};
+
+// 1. Category Distribution Doughnut Chart
+const catLabels = Object.keys(stats).length ? Object.keys(stats) : ['PNR', 'LIVE_STATUS', 'SCHEDULE', 'SEATS', 'FARE'];
+const catData = Object.keys(stats).length ? Object.values(stats) : [10, 15, 8, 12, 5];
+
+const ctxCategory = document.getElementById('categoryChart').getContext('2d');
+new Chart(ctxCategory, {
+  type: 'doughnut',
+  data: {
+    labels: catLabels,
+    datasets: [{
+      data: catData,
+      backgroundColor: ['#0052CC', '#0EA5E9', '#22C55E', '#F59E0B', '#EF4444', '#8B5CF6'],
+      borderWidth: 0
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'right',
+        labels: {
+          color: document.documentElement.classList.contains('dark') ? '#94A3B8' : '#475569',
+          font: { size: 10, weight: 'bold' }
+        }
+      }
+    }
+  }
+});
+
+// 2. Live RPM network traffic chart
+const ctxTraffic = document.getElementById('trafficChart').getContext('2d');
+new Chart(ctxTraffic, {
+  type: 'line',
+  data: {
+    labels: ['10m', '9m', '8m', '7m', '6m', '5m', '4m', '3m', '2m', '1m', '30s', 'Now'],
+    datasets: [{
+      label: 'Gateway Requests',
+      data: traffic,
+      borderColor: '#0EA5E9',
+      backgroundColor: 'rgba(14, 165, 233, 0.1)',
+      borderWidth: 3,
+      fill: true,
+      tension: 0.4
+    }]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false }
+    },
+    scales: {
+      y: {
+        grid: { color: 'rgba(156, 163, 175, 0.1)' },
+        ticks: { color: '#94A3B8' }
+      },
+      x: {
+        grid: { display: false },
+        ticks: { color: '#94A3B8' }
+      }
+    }
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,411 @@
+{% extends 'base.html' %}
+
+{% block title %}RailWayX - India's Smart Railway Information Platform{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-b from-primary/5 via-transparent to-transparent">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <!-- Left side text -->
+      <div class="text-left animate-slide-up">
+        <!-- Badge -->
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary dark:bg-sky-500/10 dark:text-sky-400">
+          ✨ Premium IRCTC Companion
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black font-display tracking-tight text-gray-900 dark:text-white mt-4 leading-[1.1]">
+          India's Smart <br>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Railway Portal</span>
+        </h1>
+        <p class="mt-6 text-base sm:text-lg text-gray-600 dark:text-gray-400 font-medium leading-relaxed max-w-lg">
+          Check PNR, Live Train Status, Seat Availability, Fare, Schedule and Route Information in Real Time.
+        </p>
+        
+        <div class="mt-8 flex flex-wrap gap-4">
+          <button onclick="document.getElementById('tab-btn-pnr').click(); document.getElementById('search-dashboard').scrollIntoView({ behavior: 'smooth' });" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-lg shadow-primary/20 hover:shadow-xl transition">
+            Check PNR Status
+          </button>
+          <button onclick="document.getElementById('tab-btn-live').click(); document.getElementById('search-dashboard').scrollIntoView({ behavior: 'smooth' });" class="px-6 py-3.5 bg-white dark:bg-slate-800 border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-slate-700 font-bold rounded-2xl transition">
+            Live Train Status
+          </button>
+        </div>
+      </div>
+      
+      <!-- Right side Animated Train Illustration -->
+      <div class="relative flex justify-center items-center select-none animate-fade-in">
+        <div class="absolute w-72 h-72 bg-gradient-to-tr from-primary/20 to-secondary/20 rounded-full blur-3xl -z-10"></div>
+        <!-- High-fidelity Train SVG -->
+        <svg class="w-full max-w-md animate-train-shake" viewBox="0 0 500 250" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sky / Background clouds -->
+          <circle cx="90" cy="50" r="12" fill="#E2E8F0" class="opacity-40 dark:fill-slate-800" />
+          <circle cx="105" cy="50" r="15" fill="#E2E8F0" class="opacity-40 dark:fill-slate-800" />
+          <circle cx="410" cy="80" r="18" fill="#E2E8F0" class="opacity-40 dark:fill-slate-800" />
+          <circle cx="430" cy="80" r="14" fill="#E2E8F0" class="opacity-40 dark:fill-slate-800" />
+          
+          <!-- Rails track line -->
+          <line x1="30" y1="180" x2="470" y2="180" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" />
+          <line x1="30" y1="184" x2="470" y2="184" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 15" />
+          
+          <!-- Modern Bullet Train Body -->
+          <!-- Rear carriage -->
+          <rect x="70" y="100" width="120" height="60" rx="8" fill="url(#paint0_linear)" />
+          <rect x="85" y="112" width="20" height="15" rx="3" fill="#38BDF8" opacity="0.8" />
+          <rect x="120" y="112" width="20" height="15" rx="3" fill="#38BDF8" opacity="0.8" />
+          <rect x="155" y="112" width="20" height="15" rx="3" fill="#38BDF8" opacity="0.8" />
+          
+          <!-- Connection gangway -->
+          <rect x="190" y="115" width="10" height="40" fill="#1E293B" />
+          
+          <!-- Locomotive engine body -->
+          <path d="M200 100H320C360 100 390 120 405 140C415 150 415 160 405 160H200V100Z" fill="url(#paint0_linear)" />
+          
+          <!-- Windows engine -->
+          <rect x="215" y="112" width="22" height="15" rx="3" fill="#38BDF8" opacity="0.8" />
+          <rect x="250" y="112" width="22" height="15" rx="3" fill="#38BDF8" opacity="0.8" />
+          <path d="M330 112H355C365 112 375 120 380 130L365 130C360 120 345 112 330 112Z" fill="#1E293B" />
+          
+          <!-- Sleek accent stripe -->
+          <path d="M70 148H395C398 148 395 152 390 152H70V148Z" fill="#22C55E" />
+          
+          <!-- Train Wheels -->
+          <circle cx="95" cy="170" r="10" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+          <circle cx="165" cy="170" r="10" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+          <circle cx="225" cy="170" r="10" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+          <circle cx="285" cy="170" r="10" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+          <circle cx="365" cy="170" r="10" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+          
+          <!-- High-speed wind streaks -->
+          <line x1="410" y1="110" x2="450" y2="110" stroke="#0EA5E9" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+          <line x1="425" y1="125" x2="465" y2="125" stroke="#22C55E" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+          <line x1="395" y1="90" x2="435" y2="90" stroke="#0052CC" stroke-width="2" stroke-linecap="round" opacity="0.4" />
+
+          <!-- Gradients -->
+          <defs>
+            <linearGradient id="paint0_linear" x1="70" y1="130" x2="400" y2="130" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0052CC" />
+              <stop offset="1" stop-color="#0EA5E9" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Active notices banner if published -->
+{% if notices %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+  <div class="p-4 bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/50 rounded-2xl flex items-start gap-3">
+    <span class="text-xl">📢</span>
+    <div>
+      <h4 class="font-bold text-amber-900 dark:text-amber-400 text-sm">Notice Alert: {{ notices[0].title }}</h4>
+      <p class="text-xs text-amber-700 dark:text-amber-300 mt-0.5 leading-snug">{{ notices[0].content }}</p>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- Search Engine Console Panel -->
+<section id="search-dashboard" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+  <div class="glass-premium p-6 rounded-3xl shadow-xl">
+    
+    <!-- Tab Controls Row -->
+    <div class="flex border-b border-gray-200 dark:border-slate-800 overflow-x-auto gap-4 scrollbar-none pb-0.5 mb-6">
+      <button id="tab-btn-pnr" data-target="panel-pnr" class="tab-btn pb-3 px-1 border-b-2 border-primary text-primary dark:text-sky-400 dark:border-sky-400 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        🎫 PNR Status
+      </button>
+      <button id="tab-btn-live" data-target="panel-live" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        📍 Live Status
+      </button>
+      <button id="tab-btn-between" data-target="panel-between" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        ↔️ Station Trains
+      </button>
+      <button id="tab-btn-seat" data-target="panel-seat" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        💺 Seats
+      </button>
+      <button id="tab-btn-fare" data-target="panel-fare" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        💰 Fare Quote
+      </button>
+      <button id="tab-btn-schedule" data-target="panel-schedule" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        📅 Route Schedule
+      </button>
+      <button id="tab-btn-station" data-target="panel-station" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        🏢 Find Station
+      </button>
+      <button id="tab-btn-coach" data-target="panel-coach" class="tab-btn pb-3 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm font-bold flex-shrink-0 flex items-center gap-1.5 transition">
+        🚃 Coach Position
+      </button>
+    </div>
+
+    <!-- 1. PNR status Panel -->
+    <div id="panel-pnr" class="tab-panel">
+      <form id="pnr-form" class="flex flex-wrap items-center gap-4">
+        <div class="flex-grow min-w-[280px]">
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">10-Digit PNR Number</label>
+          <input type="text" name="pnr" maxlength="10" placeholder="e.g. 9876543210" class="w-full px-4 py-3.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:border-primary text-sm font-bold uppercase tracking-widest">
+        </div>
+        <div class="pt-6">
+          <button type="submit" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Check PNR</button>
+        </div>
+      </form>
+      <p class="text-[10px] text-gray-400 mt-2">Try seeded numbers: **9876543210** (CNF status) or **4321098765** (RAC/WL status) to view simulated passenger lists.</p>
+    </div>
+
+    <!-- 2. Live Running Status Panel -->
+    <div id="panel-live" class="tab-panel hidden">
+      <form id="live-status-form" class="flex flex-wrap items-center gap-4">
+        <div class="flex-grow min-w-[280px]">
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">5-Digit Train Number</label>
+          <input type="text" name="train_no" maxlength="5" placeholder="e.g. 12952" class="w-full px-4 py-3.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:border-primary text-sm font-bold">
+        </div>
+        <div class="pt-6">
+          <button type="submit" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Check Status</button>
+        </div>
+      </form>
+      <p class="text-[10px] text-gray-400 mt-2">Try seeded trains: **12952** (Rajdhani) or **22436** (Vande Bharat) to view actual stations progress.</p>
+    </div>
+
+    <!-- 3. Trains Between Stations Panel -->
+    <div id="panel-between" class="tab-panel hidden">
+      <form id="train-between-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Source Code</label>
+          <input type="text" name="source" placeholder="e.g. NDLS" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold uppercase">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Destination Code</label>
+          <input type="text" name="destination" placeholder="e.g. BCT" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold uppercase">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Date</label>
+          <input type="date" name="date" value="2026-07-01" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-semibold">
+        </div>
+        <div>
+          <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Search Trains</button>
+        </div>
+      </form>
+      <p class="text-[10px] text-gray-400 mt-2">Try seeded pair: Source: **NDLS** | Destination: **BCT** to test.</p>
+    </div>
+
+    <!-- 4. Seat Availability Panel -->
+    <div id="panel-seat" class="tab-panel hidden">
+      <form id="seats-form" class="grid grid-cols-1 md:grid-cols-5 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Train Number</label>
+          <input type="text" id="seats-train-no" name="train_no" placeholder="e.g. 12952" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Source Code</label>
+          <input type="text" id="seats-source" name="source" placeholder="e.g. NDLS" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold uppercase">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Destination Code</label>
+          <input type="text" id="seats-destination" name="destination" placeholder="e.g. BCT" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold uppercase">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Class</label>
+            <select name="travel_class" class="w-full px-2.5 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-semibold">
+              <option value="1A">3A</option>
+              <option value="2A">2A</option>
+              <option value="1A">1A</option>
+              <option value="SL">SL</option>
+              <option value="CC">CC</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Date</label>
+            <input type="date" name="date" value="2026-07-15" class="w-full px-2 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-xs font-semibold">
+          </div>
+        </div>
+        <div>
+          <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Check Seats</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 5. Fare Calculator Panel -->
+    <div id="panel-fare" class="tab-panel hidden">
+      <form id="fare-form" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Train Number</label>
+          <input type="text" id="fare-train-no" name="train_no" placeholder="e.g. 12952" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Travel Class</label>
+          <select name="travel_class" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-semibold">
+            <option value="3A">3AC Class (3A)</option>
+            <option value="2A">2AC Class (2A)</option>
+            <option value="1A">First AC Class (1A)</option>
+            <option value="SL">Sleeper Class (SL)</option>
+            <option value="CC">Chair Car (CC)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Passengers Count</label>
+          <input type="number" name="passenger_count" value="1" min="1" max="6" class="w-full px-4 py-3 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-sm font-bold">
+        </div>
+        <div>
+          <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Get Fare Quote</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 6. Route Schedule Panel -->
+    <div id="panel-schedule" class="tab-panel hidden">
+      <form id="schedule-form" class="flex flex-wrap items-center gap-4">
+        <div class="flex-grow min-w-[280px]">
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">5-Digit Train Number</label>
+          <input type="text" name="train_no" placeholder="e.g. 22436" class="w-full px-4 py-3.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:border-primary text-sm font-bold">
+        </div>
+        <div class="pt-6">
+          <button type="submit" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Show Schedule</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 7. Station Finder Panel -->
+    <div id="panel-station" class="tab-panel hidden">
+      <form id="station-form" class="flex flex-wrap items-center gap-4">
+        <div class="flex-grow min-w-[280px]">
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">Station Code or Name</label>
+          <input type="text" name="query" placeholder="e.g. NDLS or Varanasi" class="w-full px-4 py-3.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:border-primary text-sm font-bold">
+        </div>
+        <div class="pt-6">
+          <button type="submit" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Find Station</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 8. Coach Position Finder Panel -->
+    <div id="panel-coach" class="tab-panel hidden">
+      <form id="coach-form" class="flex flex-wrap items-center gap-4">
+        <div class="flex-grow min-w-[280px]">
+          <label class="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">5-Digit Train Number</label>
+          <input type="text" name="train_no" placeholder="e.g. 12952" class="w-full px-4 py-3.5 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl focus:outline-none focus:border-primary text-sm font-bold">
+        </div>
+        <div class="pt-6">
+          <button type="submit" class="px-6 py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-md transition">Find Layout</button>
+        </div>
+      </form>
+    </div>
+
+  </div>
+  
+  <!-- Interactive AJAX Search Results Panel -->
+  <div id="search-results" class="mt-8 hidden">
+    <!-- Results are dynamically built here by app.js -->
+  </div>
+</section>
+
+<!-- Statistics Grid Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+  <div class="text-center mb-12">
+    <span class="text-xs font-semibold text-primary dark:text-sky-400 uppercase tracking-wider">Live Metrics</span>
+    <h2 class="text-3xl font-black text-gray-900 dark:text-white mt-1">Railway Performance In Numbers</h2>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="glass-premium p-6 rounded-3xl text-center shadow-lg">
+      <p class="text-4xl">👥</p>
+      <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-3">24 Million</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 font-semibold">Daily Transits Served</p>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl text-center shadow-lg">
+      <p class="text-4xl">🚄</p>
+      <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-3">13,000+</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 font-semibold">Active Rolling Stock Trains</p>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl text-center shadow-lg">
+      <p class="text-4xl">🏢</p>
+      <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-3">7,300+</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 font-semibold">Stations Covered Nationally</p>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl text-center shadow-lg">
+      <p class="text-4xl">⚡</p>
+      <h3 class="text-3xl font-black text-gray-900 dark:text-white mt-3">99.9%</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 font-semibold">Live Query Accuracy Rate</p>
+    </div>
+  </div>
+</section>
+
+<!-- Premium Feature Showcase -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+  <div class="text-center mb-16">
+    <span class="text-xs font-semibold text-primary dark:text-sky-400 uppercase tracking-wider">Features</span>
+    <h2 class="text-3xl font-black text-gray-900 dark:text-white mt-1">Supercharged Travel Utilities</h2>
+    <p class="text-gray-500 dark:text-gray-400 mt-3 max-w-xl mx-auto">Compare, schedule, and track with an interface that runs 10x faster than legacy sites.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+      <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary text-xl font-bold">🎫</div>
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-4">One-Click PNR Tracker</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">Save PNR records to your dashboard to auto-fetch updates, alerts, and platform details.</p>
+    </div>
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+      <div class="w-12 h-12 bg-sky-500/10 rounded-2xl flex items-center justify-center text-sky-500 text-xl font-bold">📍</div>
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-4">Animated Timeline Tracker</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">Watch your train move across an interactive vertical map timeline showing platform locations and delays.</p>
+    </div>
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm hover:shadow-md transition">
+      <div class="w-12 h-12 bg-green-500/10 rounded-2xl flex items-center justify-center text-green-500 text-xl font-bold">🤖</div>
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white mt-4">AI Travel Assistant</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">Instant natural language chat to look up train schedules, tatkal rules, cancellation policies, and fares.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-24">
+  <div class="text-center mb-16">
+    <span class="text-xs font-semibold text-primary dark:text-sky-400 uppercase tracking-wider">Testimonials</span>
+    <h2 class="text-3xl font-black text-gray-900 dark:text-white mt-1">Loved by Commuters</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="glass-premium p-6 rounded-3xl">
+      <div class="text-yellow-400 text-sm">★★★★★</div>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mt-4 leading-relaxed italic">
+        "RailWayX is a lifesaver. Checking PNR status is instant. The glassmorphic dark mode looks like a premium SaaS dashboard, miles ahead of IRCTC's laggy layout."
+      </p>
+      <p class="text-xs font-bold text-gray-800 dark:text-white mt-4">— Rakesh K., Software Engineer</p>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl">
+      <div class="text-yellow-400 text-sm">★★★★★</div>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mt-4 leading-relaxed italic">
+        "The live train tracker showing the train moving on a visual timeline is brilliant. Checking seat availability probability helps me plan my weekend trips easily."
+      </p>
+      <p class="text-xs font-bold text-gray-800 dark:text-white mt-4">— Megha Sharma, Consultant</p>
+    </div>
+    <div class="glass-premium p-6 rounded-3xl">
+      <div class="text-yellow-400 text-sm">★★★★★</div>
+      <p class="text-xs text-gray-600 dark:text-gray-300 mt-4 leading-relaxed italic">
+        "I asked the chatbot AI 'refund rules' and it gave me the exact cancellation brackets instantly. Highly recommend keeping this portal bookmarked!"
+      </p>
+      <p class="text-xs font-bold text-gray-800 dark:text-white mt-4">— Vikram Malhotra, Commuter</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ Accordion Section -->
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mt-24 mb-16">
+  <div class="text-center mb-12">
+    <span class="text-xs font-semibold text-primary dark:text-sky-400 uppercase tracking-wider">Help Desk</span>
+    <h2 class="text-3xl font-black text-gray-900 dark:text-white mt-1">Frequently Asked Questions</h2>
+  </div>
+  
+  <div class="space-y-4">
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800">
+      <h3 class="font-bold text-gray-800 dark:text-white">How accurate is the Live Train Status?</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+        Our live tracking syncs with telemetry data from trains, offering accuracy within 1-2 minutes. In mock mode, it uses simulated patterns mimicking local schedules.
+      </p>
+    </div>
+    <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-gray-100 dark:border-slate-800">
+      <h3 class="font-bold text-gray-800 dark:text-white">Can I save my PNR numbers securely?</h3>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 leading-relaxed">
+        Yes! Once you register a free account, you can save PNR profiles to your dashboard. This activates custom notifications like Platform Change alerts and journey reminders.
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

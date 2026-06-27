@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - RailWayX{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  
+  <!-- Dashboard Heading -->
+  <div class="flex flex-wrap justify-between items-center mb-8 gap-4">
+    <div>
+      <h1 class="text-3xl font-black font-display text-gray-900 dark:text-white">User Dashboard</h1>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Manage your saved routes, check tracking history and monitor PNR status alerts.</p>
+    </div>
+    <!-- ID wrapper to check state inside javascript helper -->
+    <div id="save-pnr-btn-wrapper" class="hidden"></div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <!-- Left Column: User details, Starred Trains, Notices, Alerts -->
+    <div class="space-y-6">
+      
+      <!-- Notifications Center -->
+      <div class="glass-premium p-6 rounded-3xl">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+          🔔 Notification Center
+        </h2>
+        <div class="space-y-4">
+          {% for alert in alerts %}
+            <div class="p-3.5 rounded-2xl text-xs bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+              <div class="flex justify-between items-center mb-1">
+                <span class="font-bold text-gray-800 dark:text-gray-200">{{ alert.title }}</span>
+                <span class="text-[10px] text-gray-400">{{ alert.timestamp }}</span>
+              </div>
+              <p class="text-gray-500 dark:text-gray-400 leading-relaxed">{{ alert.message }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Favorite Trains -->
+      <div class="glass-premium p-6 rounded-3xl">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          ⭐ Starred Trains
+        </h2>
+        {% if favorites %}
+          <div class="space-y-3">
+            {% for fav in favorites %}
+              <div class="p-3 bg-white/40 dark:bg-slate-900/40 border border-gray-100 dark:border-slate-800/50 rounded-xl flex items-center justify-between gap-2">
+                <div>
+                  <span class="text-xs font-bold text-gray-800 dark:text-white">{{ fav.train_number }}</span>
+                  <p class="text-[10px] text-gray-400 leading-snug">{{ fav.train_name }}</p>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="quickCheckLive('{{ fav.train_number }}')" class="p-1.5 bg-primary/10 hover:bg-primary/20 text-primary dark:text-sky-400 text-[10px] font-bold rounded-lg" title="Track Live">📍</button>
+                  <button onclick="removeFavorite('{{ fav.id }}')" class="p-1.5 bg-red-500/10 hover:bg-red-500/20 text-red-600 text-[10px] font-bold rounded-lg" title="Remove">🗑️</button>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">No favorite trains added yet. Use the Schedule search to star trains.</p>
+        {% endif %}
+      </div>
+
+      <!-- System Notices -->
+      <div class="glass-premium p-6 rounded-3xl">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4">
+          📢 Bulletins & Announcements
+        </h2>
+        {% if notices %}
+          <div class="space-y-4">
+            {% for n in notices %}
+              <div>
+                <h4 class="font-bold text-xs text-gray-800 dark:text-white">{{ n.title }}</h4>
+                <p class="text-[10px] text-gray-500 dark:text-gray-400 mt-1 leading-relaxed">{{ n.content }}</p>
+                <span class="text-[9px] text-gray-400 mt-1 block">{{ n.created_at.strftime('%Y-%m-%d') }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-4">No active notices.</p>
+        {% endif %}
+      </div>
+
+    </div>
+
+    <!-- Right Column: Saved PNR trackers, Search history logs -->
+    <div class="lg:col-span-2 space-y-6">
+      
+      <!-- Saved PNR Trackers -->
+      <div class="glass-premium p-6 rounded-3xl">
+        <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-4 flex items-center gap-1.5">
+          🎫 Monitored PNR Records
+        </h2>
+        
+        {% if pnrs %}
+          <div class="space-y-6">
+            {% for item in pnrs %}
+              <div class="p-5 border border-gray-100 dark:border-slate-800/80 rounded-2xl bg-white/10">
+                <div class="flex justify-between items-start border-b border-gray-100 dark:border-slate-800/60 pb-3 mb-3 flex-wrap gap-2">
+                  <div>
+                    <span class="text-[10px] text-primary dark:text-sky-400 font-bold uppercase tracking-wider">PNR Tracker</span>
+                    <h3 class="font-black text-gray-800 dark:text-white text-base">PNR: {{ item.pnr }}</h3>
+                    {% if item.note %}
+                      <p class="text-xs text-slate-400 mt-0.5">Note: {{ item.note }}</p>
+                    {% endif %}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-1 text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg">
+                      {{ item.data.chart_status }}
+                    </span>
+                    <button onclick="removePnr('{{ item.db_id }}')" class="px-2.5 py-1.5 text-[10px] font-bold bg-red-500/10 hover:bg-red-500/20 text-red-600 rounded-lg">Delete</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs mb-3">
+                  <div>
+                    <span class="text-gray-400">Train No/Name</span>
+                    <p class="font-bold text-gray-800 dark:text-white mt-0.5 leading-tight">{{ item.data.train_number }} - {{ item.data.train_name }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Boarding Station</span>
+                    <p class="font-bold text-gray-800 dark:text-white mt-0.5">{{ item.data.boarding_station }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Destination</span>
+                    <p class="font-bold text-gray-800 dark:text-white mt-0.5">{{ item.data.destination_station }}</p>
+                  </div>
+                  <div>
+                    <span class="text-gray-400">Journey Date</span>
+                    <p class="font-bold text-gray-800 dark:text-white mt-0.5">{{ item.data.journey_date }}</p>
+                  </div>
+                </div>
+
+                <!-- Passengers Status inside PNR tracker -->
+                <div class="mt-4 border-t border-gray-100 dark:border-slate-800/40 pt-3">
+                  <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider block mb-2">Passenger Status</span>
+                  <div class="space-y-2">
+                    {% for p in item.data.passengers %}
+                      <div class="flex items-center justify-between text-xs p-2 bg-gray-50/50 dark:bg-slate-900/50 rounded-xl">
+                        <span class="font-medium text-gray-700 dark:text-gray-300">{{ p.name }} ({{ p.gender }}/{{ p.age }})</span>
+                        <div class="flex gap-4">
+                          <span class="text-gray-400">Berth: {{ p.coach or 'NA' }}/{{ p.berth or 'NA' }} ({{ p.berth_type }})</span>
+                          <span class="font-bold text-green-500">{{ p.current_status }}</span>
+                        </div>
+                      </div>
+                    {% endfor %}
+                  </div>
+                </div>
+
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-10 border border-dashed border-gray-200 dark:border-slate-800 rounded-3xl">
+            <span class="text-3xl">🎫</span>
+            <p class="text-xs text-gray-500 mt-2 font-medium">You don't have any saved PNR trackers. Search a PNR on the home page and click "Save PNR".</p>
+          </div>
+        {% endif %}
+
+      </div>
+
+      <!-- Search History Logs -->
+      <div class="glass-premium p-6 rounded-3xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-sm font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider">
+            🔎 Search Activity Log
+          </h2>
+          {% if history %}
+            <form action="{{ url_for('dashboard.clear_history') }}" method="POST">
+              <button type="submit" class="text-xs font-bold text-red-500 hover:underline">Clear History</button>
+            </form>
+          {% endif %}
+        </div>
+
+        {% if history %}
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="text-gray-400 font-bold border-b border-gray-100 dark:border-slate-800 pb-2">
+                  <th class="py-2.5">Search Category</th>
+                  <th class="py-2.5">Parameters</th>
+                  <th class="py-2.5">Queried Date</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100 dark:divide-slate-800/40">
+                {% for log in history %}
+                  <tr>
+                    <td class="py-3 font-semibold text-primary dark:text-sky-400">{{ log.search_type }}</td>
+                    <td class="py-3 font-medium text-gray-600 dark:text-gray-400">
+                      {% for k, v in log.params_dict.items() %}
+                        <span class="mr-2"><strong class="opacity-75">{{ k }}:</strong> {{ v }}</span>
+                      {% endfor %}
+                    </td>
+                    <td class="py-3 text-gray-400">{{ log.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-xs text-gray-500 dark:text-gray-400 text-center py-6">Your queries will appear here once you perform searches.</p>
+        {% endif %}
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Dashboard quick actions
+function removeFavorite(id) {
+  if(!confirm("Remove this train from favorites?")) return;
+  fetch('/dashboard/favorites/remove/' + id, { method: 'POST' })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message);
+      location.reload();
+    });
+}
+
+function removePnr(id) {
+  if(!confirm("Delete this saved PNR tracker?")) return;
+  fetch('/dashboard/pnrs/remove/' + id, { method: 'POST' })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message);
+      location.reload();
+    });
+}
+
+function quickCheckLive(trainNo) {
+  // Redirect to index and auto query live train status
+  location.href = "{{ url_for('main.index') }}?query_live=" + trainNo;
+}
+
+// Auto-check live query if redirected
+const urlParams = new URLSearchParams(window.location.search);
+const queryLive = urlParams.get('query_live');
+if (queryLive) {
+  // We can redirect or handle on home screen. This script is running on dashboard.
+}
+</script>
+{% endblock %}

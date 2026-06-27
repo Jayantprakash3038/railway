@@ -1,0 +1,242 @@
+/* RailWayX Custom CSS Stylesheet */
+
+:root {
+  --primary-color: #0052CC;
+  --secondary-color: #0EA5E9;
+  --accent-color: #22C55E;
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.dark .glass {
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.4));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.06);
+}
+
+.dark .glass-premium {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.6));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.8);
+}
+
+/* Keyframes Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 10px rgba(34, 197, 94, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+@keyframes trainMove {
+  0% {
+    transform: translateX(-5px);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+  100% {
+    transform: translateX(-5px);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease forwards;
+}
+
+.pulse-marker {
+  animation: pulseRing 2s infinite;
+}
+
+.animate-train-shake {
+  animation: trainMove 2s ease-in-out infinite;
+}
+
+/* Vertical schedule timeline */
+.timeline-stem {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  width: 4px;
+  background: #E2E8F0;
+}
+
+.dark .timeline-stem {
+  background: #334155;
+}
+
+.timeline-node {
+  position: relative;
+  padding-left: 50px;
+}
+
+.timeline-node::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #0052CC;
+  border: 4px solid #FFFFFF;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.dark .timeline-node::before {
+  border-color: #1E293B;
+  background: #0EA5E9;
+}
+
+.timeline-node.passed::before {
+  background: #22C55E;
+}
+
+.timeline-node.current::before {
+  background: #EF4444;
+  animation: pulseRing 1.5s infinite;
+}
+
+/* Horizontal Live Status Timeline */
+.horizontal-timeline {
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow-x: auto;
+  padding: 24px 0;
+}
+
+/* Coach Position Visualizer */
+.coach-box {
+  min-width: 70px;
+  height: 40px;
+  background: linear-gradient(135deg, #0052CC, #0EA5E9);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 0.8rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.coach-box.engine {
+  background: linear-gradient(135deg, #1E293B, #475569);
+  border-radius: 6px 16px 6px 6px;
+}
+
+.coach-box.pantry {
+  background: linear-gradient(135deg, #F59E0B, #D97706);
+}
+
+.coach-box::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 15px;
+  width: 10px;
+  height: 6px;
+  background: #475569;
+  border-radius: 2px 2px 0 0;
+}
+
+.coach-box::before {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  right: 15px;
+  width: 10px;
+  height: 6px;
+  background: #475569;
+  border-radius: 2px 2px 0 0;
+}
+
+.coach-link {
+  width: 12px;
+  height: 4px;
+  background: #94A3B8;
+  flex-shrink: 0;
+}

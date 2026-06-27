@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Verify OTP - RailWayX{% endblock %}
+
+{% block content %}
+<div class="min-h-[70vh] flex items-center justify-center px-4 py-12">
+  <div class="w-full max-w-md glass-premium p-8 rounded-3xl shadow-xl animate-slide-up">
+    <!-- Header -->
+    <div class="text-center mb-8">
+      <h2 class="text-3xl font-black font-display text-gray-900 dark:text-white">Verify Account</h2>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2 font-medium">Please enter the 6-digit OTP sent to your email.</p>
+    </div>
+
+    <!-- OTP Form -->
+    <form action="{{ url_for('auth.verify_otp', user_id=user_id) }}" method="POST" class="space-y-6">
+      <div>
+        <label class="block text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider text-center mb-3">6-Digit Verification Code</label>
+        <input type="text" name="otp" required maxlength="6" placeholder="000000" class="w-full text-center px-4 py-4 bg-white/50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-2xl text-2xl font-black tracking-[0.4em] focus:outline-none focus:border-primary">
+      </div>
+
+      <button type="submit" class="w-full py-3.5 bg-primary hover:bg-primary-hover text-white font-bold rounded-2xl shadow-lg transition">
+        Verify Code
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}
